@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: advance-share
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.12
+      - key: BOT_TOKEN
+        sync: false
+      - key: DAILY_LIMIT
+        value: "5"
+      - key: DATABASE_PATH
+        value: database.db
